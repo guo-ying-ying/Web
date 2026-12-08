@@ -1,0 +1,18 @@
+贵族食代 · 在线点餐系统 —— 本地运行说明
+
+一、环境
+  Node.js 14 及以上；Chrome / Edge / Safari 最新版。
+
+二、启动
+  1. 在本目录（含 server.js 的这一层）打开命令行
+  2. npm install        # 首次运行，安装 express / express-session / bcrypt / cors
+  3. node server.js     # 终端出现「服务器运行在 http://localhost:3000」即成功
+  4. 浏览器访问 http://localhost:3000/index.html
+
+三、说明
+  · 仅浏览静态页面时可直接双击 index.html，但登录、下单、收藏、订座等功能需要后端进程。
+  · 演示数据位于 data/ 目录下 6 个 JSON 文件，重置为 [] 即可清空。
+  · 若 3000 端口被占用，修改 server.js 中 port 变量后重启。
+
+四、适配设备
+  PC 端 1440×900 基准（兼容 1280 及以上）；移动端 390×844 基准（兼容 360–430px）。

@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="贵族食代在线点餐：会员登录、购物车、优惠券、订单查询与订座预约。">
+<title>在线点餐 · 贵族食代</title>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/order.css">
+</head>
+<body>
+
+<header class="site-head solid" id="siteHead">
+  <div class="hd-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">貴</span>
+      <span class="brand-txt"><b>贵族食代</b><i>NOBLE ERA · STEAKHOUSE</i></span>
+    </a>
+    <nav class="main-nav">
+      <a class="nav-item" href="index.html">首页</a>
+      <a class="nav-item" href="pinpai.html">品牌故事</a>
+      <a class="nav-item" href="meishi.html">美食系列</a>
+      <a class="nav-item" href="shop.html">店面展示</a>
+      <a class="nav-item" href="news.html">新闻资讯</a>
+      <a class="nav-item" href="about-us.html">关于我们</a>
+      <a class="nav-item nav-active" href="order.html">在线点餐</a>
+    </nav>
+    <div class="hd-actions">
+      <div class="user-bar" id="userBar"><button class="user-btn" onclick="showLoginModal()">登录 / 注册</button></div>
+      <button class="cart-pill" id="cartToggleTop" aria-label="购物车">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M3 5h2l1.6 8.2A1.6 1.6 0 008.2 14.5h6.1a1.6 1.6 0 001.6-1.3L17 7H6" stroke="currentColor" stroke-width="1.4"/><circle cx="8.5" cy="16.6" r="1.2" fill="currentColor"/><circle cx="14.6" cy="16.6" r="1.2" fill="currentColor"/></svg>
+        <i id="cartCountTop">0</i>
+      </button>
+      <button class="nav-toggle" id="navToggle" aria-label="打开菜单"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer">
+  <p class="dw-note">NOBLE ERA</p>
+  <a href="index.html">首页</a>
+  <a href="pinpai.html">品牌故事</a>
+  <a href="meishi.html">美食系列</a>
+  <a href="shop.html">店面展示</a>
+  <a href="news.html">新闻资讯</a>
+  <a href="about-us.html">关于我们</a>
+  <a href="order.html">在线点餐</a>
+</div>
+
+<section class="page-hero page-hero--slim">
+  <div class="ph-bg"><img src="img2/interior-2.jpg" alt=""></div>
+  <div class="wrap">
+    <p class="eyebrow">ORDER ONLINE</p>
+    <h1>在线点餐</h1>
+    <p>登录后可收藏菜品、使用优惠券、查询历史订单与订座预约。下单后 40 分钟内送达。</p>
+    <p class="crumb"><a href="index.html">首页</a><span>/</span>在线点餐</p>
+  </div>
+</section>
+
+<nav class="cat-nav">
+  <div class="wrap cat-nav__inner">
+    <a href="#cat-1">经典牛排</a>
+    <a href="#cat-4">意面 / 烩饭</a>
+    <a href="#cat-6">风味披萨</a>
+    <a href="#cat-7">海鲜</a>
+    <a href="#cat-8">甜品小食</a>
+    <em>共 9 道菜</em>
+  </div>
+</nav>
+
+<div class="order-wrap">
+
+    <section class="menu-category" id="cat-1">
+      <header class="cat-head">
+        <h2 class="category-tit">经典牛排</h2>
+        <span class="cat-en">STEAKS</span>
+        <em class="cat-count">3 道</em>
+      </header>
+      <div class="menu-list">
+        <div class="menu-item" data-id="1" data-name="菲力黑椒牛排" data-price="69">
+          <div class="menu-pic">
+            <img src="img2/dish-filet.jpg" alt="菲力黑椒牛排">
+            <span class="menu-tag">五分熟推荐</span>
+          </div>
+          <div class="menu-info">
+            <div class="menu-top">
+              <h3 class="menu-name">菲力黑椒牛排</h3>
+              <span class="menu-price">¥69</span>
+            </div>
+            <p class="menu-desc">整头牛最嫩的部位，现磨黑胡椒与黄油收汁</p>
+            <div class="menu-actions">
+              <span class="menu-spec">180g</span>
+              <button class="add-cart">加入购物车</button>
+              <button class="fav-btn" onclick="toggleFavorite(1, '菲力黑椒牛排', 69, 'img2/dish-filet.jpg')">♡ 收藏</button>
+            </div>
+          </div>
+        </div>
+        <div class="menu-item" data-id="2" data-name="西冷牛排" data-price="79">
+          <div class="menu-pic">
+            <img src="img2/dish-sirloin.jpg" alt="西冷牛排">
+            <span class="menu-tag">七分熟推荐</span>
+          </div>
+          <div class="menu-info">
+            <div class="menu-top">
+              <h3 class="menu-name">西冷牛排</h3>
+              <span class="menu-price">¥79</span>
+            </div>
+            <p class="menu-desc">带骨外脊，边缘油筋炭火焦化，嚼感足</p>
+            <div class="menu-actions">
+              <span class="menu-spec">250g</span>
+              <button class="add-cart">加入购物车</button>
+              <button class="fav-btn" onclick="toggleFavorite(2, '西冷牛排', 79, 'img2/dish-sirloin.jpg')">♡ 收藏</button>
+            </div>
+          </div>
+        </div>
+        <div class="menu-item" data-id="3" data-name="黑椒牛排" data-price="65">
+          <div class="menu-pic">
+            <img src="img2/dish-blackpepper.jpg" alt="黑椒牛排">
+            <span class="menu-tag">全熟</span>
+          </div>
+          <div class="menu-info">
+            <div class="menu-top">
+              <h3 class="menu-name">黑椒牛排</h3>
+              <span class="menu-price">¥65</span>
+            </div>
+            <p class="menu-desc">280℃ 铸铁盘上桌，黄油黑椒继续沸腾</p>
+            <div class="menu-actions">
+              <span class="menu-spec">200g</span>
+              <button class="add-cart">加入购物车</button>
+              <button class="fav-btn" onclick="toggleFavorite(3, '黑椒牛排', 65, 'img2/dish-blackpepper.jpg')">♡ 收藏</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="menu-category" id="cat-4">
+      <header class="cat-head">
+        <h2 class="category-tit">意面 / 烩饭</h2>
+        <span class="cat-en">PASTA</span>
+        <em class="cat-count">2 道</em>
+      </header>
+      <div class="menu-list">
+        <div class="menu-item" data-id="4" data-name="香煎排意面" data-price="45">
+          <div class="menu-pic">
+            <img src="img2/dish-pasta-pork.jpg" alt="香煎排意面">
+            <span class="menu-tag">主厨推荐</span>
+          </div>
+          <div class="menu-info">
+            <div class="menu-top">
+              <h3 class="menu-name">香煎排意面</h3>
+              <span class="menu-price">¥45</span>
+            </div>
+            <p class="menu-desc">肋排先煎后焖，肉汁留着拌面</p>
+            <div class="menu-actions">
+              <span class="menu-spec">1 份</span>
+              <button class="add-cart">加入购物车</button>
+              <button class="fav-btn" onclick="toggleFavorite(4, '香煎排意面', 45, 'img2/dish-pasta-pork.jpg')">♡ 收藏</button>
+            </div>
+          </div>
+        </div>
+        <div class="menu-item" data-id="5" data-name="番茄烩意面" data-price="39">
+          <div class="menu-pic">
+            <img src="img2/dish-pasta-tomato.jpg" alt="番茄烩意面">
+            <span class="menu-tag">素食可选</span>
+          </div>
+          <div class="menu-info">
+            <div class="menu-top">
+              <h3 class="menu-name">番茄烩意面</h3>
+              <span class="menu-price">¥39</span>
+            </div>
+            <p class="menu-desc">番茄小火烩两小时，只加罗勒与海盐</p>
+            <div class="menu-actions">
+              <span class="menu-spec">1 份</span>
+              <button class="add-cart">加入购物车</button>
+              <button class="fav-btn" onclick="toggleFavorite(5, '番茄烩意面', 39, 'img2/dish-pasta-tomato.jpg')">♡ 收藏</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="menu-category" id="cat-6">
+      <header class="cat-head">
+        <h2 class="category-tit">风味披萨</h2>
+        <span class="cat-en">PIZZA</span>
+        <em class="cat-count">1 道</em>
+      </header>
+      <div class="menu-list">
+        <div class="menu-item" data-id="6" data-name="鲜香培根比萨" data-price="59">
+          <div class="menu-pic">
+            <img src="img2/dish-pizza.jpg" alt="鲜香培根比萨">
+            <span class="menu-tag">两人份</span>
+          </div>
+          <div class="menu-info">
+            <div class="menu-top">
+              <h3 class="menu-name">鲜香培根比萨</h3>
+              <span class="menu-price">¥59</span>
+            </div>
+            <p class="menu-desc">低温发酵 48 小时，窑炉 400℃ 烤 90 秒</p>
+            <div class="menu-actions">
+              <span class="menu-spec">9 寸</span>
+              <button class="add-cart">加入购物车</button>
+              <button class="fav-btn" onclick="toggleFavorite(6, '鲜香培根比萨', 59, 'img2/dish-pizza.jpg')">♡ 收藏</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="menu-category" id="cat-7">
+      <header class="cat-head">
+        <h2 class="category-tit">海鲜</h2>
+        <span class="cat-en">SEAFOOD</span>
+        <em class="cat-count">1 道</em>
+      </header>
+      <div class="menu-list">
+        <div class="menu-item" data-id="7" data-name="海鲜芝士大虾" data-price="49">
+          <div class="menu-pic">
+            <img src="img2/dish-prawn.jpg" alt="海鲜芝士大虾">
+            <span class="menu-tag">含贝类</span>
+          </div>
+          <div class="menu-info">
+            <div class="menu-top">
+              <h3 class="menu-name">海鲜芝士大虾</h3>
+              <span class="menu-price">¥49</span>
+            </div>
+            <p class="menu-desc">厄瓜多尔白虾开背，蒜香黄油焗芝士</p>
+            <div class="menu-actions">
+              <span class="menu-spec">4 只</span>
+              <button class="add-cart">加入购物车</button>
+              <button class="fav-btn" onclick="toggleFavorite(7, '海鲜芝士大虾', 49, 'img2/dish-prawn.jpg')">♡ 收藏</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="menu-category" id="cat-8">
+      <header class="cat-head">
+        <h2 class="category-tit">甜品小食</h2>
+        <span class="cat-en">DESSERT</span>
+        <em class="cat-count">2 道</em>
+      </header>
+      <div class="menu-list">
+        <div class="menu-item" data-id="8" data-name="草莓布丁杯" data-price="12">
+          <div class="menu-pic">
+            <img src="img2/dish-pudding.jpg" alt="草莓布丁杯">
+            <span class="menu-tag">当日现做</span>
+          </div>
+          <div class="menu-info">
+            <div class="menu-top">
+              <h3 class="menu-name">草莓布丁杯</h3>
+              <span class="menu-price">¥12</span>
+            </div>
+            <p class="menu-desc">香草布丁与草莓果泥分层，冷藏四小时</p>
+            <div class="menu-actions">
+              <span class="menu-spec">1 杯</span>
+              <button class="add-cart">加入购物车</button>
+              <button class="fav-btn" onclick="toggleFavorite(8, '草莓布丁杯', 12, 'img2/dish-pudding.jpg')">♡ 收藏</button>
+            </div>
+          </div>
+        </div>
+        <div class="menu-item" data-id="9" data-name="芝士蛋糕卷" data-price="18">
+          <div class="menu-pic">
+            <img src="img2/dish-cakeroll.jpg" alt="芝士蛋糕卷">
+            <span class="menu-tag">每日限量</span>
+          </div>
+          <div class="menu-info">
+            <div class="menu-top">
+              <h3 class="menu-name">芝士蛋糕卷</h3>
+              <span class="menu-price">¥18</span>
+            </div>
+            <p class="menu-desc">奶油奶酪打至顺滑，卷进戚风蛋糕胚</p>
+            <div class="menu-actions">
+              <span class="menu-spec">1 份</span>
+              <button class="add-cart">加入购物车</button>
+              <button class="fav-btn" onclick="toggleFavorite(9, '芝士蛋糕卷', 18, 'img2/dish-cakeroll.jpg')">♡ 收藏</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+</div>
+
+<div class="cart-toggle" id="cartToggle">
+    <span>购物车</span>
+    <span class="cart-count" id="cartCount">0</span>
+  </div>
+  
+  <!-- 遮罩层 -->
+  <div class="overlay" id="overlay"></div>
+  
+  <!-- 购物车侧边栏 -->
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <span class="cart-title">购物车</span>
+      <span class="cart-close" id="cartClose">×</span>
+    </div>
+    <div class="cart-content" id="cartContent">
+      <div class="cart-empty">购物车为空</div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span class="total-label">合计：</span>
+        <span class="total-price" id="cartTotal">¥0</span>
+      </div>
+      <button class="checkout-btn" id="checkoutBtn">去结算</button>
+    </div>
+  </div>
+  
+  <!-- 登录弹窗 -->
+  <div class="modal" id="loginModal">
+    <div class="modal-header">用户登录</div>
+    <div class="modal-body">
+      <div class="error-msg" id="loginError"></div>
+      <div class="form-group">
+        <label>用户名</label>
+        <input type="text" id="loginUsername" placeholder="请输入用户名"/>
+      </div>
+      <div class="form-group">
+        <label>密码</label>
+        <input type="password" id="loginPassword" placeholder="请输入密码"/>
+      </div>
+      <div class="switch-link" onclick="switchToRegister()">还没有账号？立即注册</div>
+    </div>
+    <div class="modal-footer">
+      <button class="modal-btn cancel" onclick="closeLoginModal()">取消</button>
+      <button class="modal-btn confirm" onclick="login()">登录</button>
+    </div>
+  </div>
+  
+  <!-- 注册弹窗 -->
+  <div class="modal" id="registerModal">
+    <div class="modal-header">用户注册</div>
+    <div class="modal-body">
+      <div class="error-msg" id="registerError"></div>
+      <div class="success-msg" id="registerSuccess"></div>
+      <div class="form-group">
+        <label>用户名 *</label>
+        <input type="text" id="regUsername" placeholder="请输入用户名"/>
+      </div>
+      <div class="form-group">
+        <label>邮箱 *</label>
+        <input type="email" id="regEmail" placeholder="请输入邮箱"/>
+      </div>
+      <div class="form-group">
+        <label>密码 *</label>
+        <input type="password" id="regPassword" placeholder="请输入密码（至少6位）"/>
+      </div>
+      <div class="form-group">
+        <label>确认密码 *</label>
+        <input type="password" id="regConfirmPassword" placeholder="请再次输入密码"/>
+      </div>
+      <div class="switch-link" onclick="switchToLogin()">已有账号？立即登录</div>
+    </div>
+    <div class="modal-footer">
+      <button class="modal-btn cancel" onclick="closeRegisterModal()">取消</button>
+      <button class="modal-btn confirm" onclick="register()">注册</button>
+    </div>
+  </div>
+  
+  <!-- 用户中心弹窗 -->
+  <div class="modal" id="userCenterModal">
+    <div class="modal-header">
+      <span>用户中心</span>
+      <span class="cart-close" onclick="closeUserCenterModal()">×</span>
+    </div>
+    <div class="modal-body">
+      <div class="user-center-tabs">
+        <div class="user-tab active" data-tab="orders">我的订单</div>
+        <div class="user-tab" data-tab="favorites">我的收藏</div>
+        <div class="user-tab" data-tab="addresses">收货地址</div>
+        <div class="user-tab" data-tab="reservations">预约订座</div>
+      </div>
+      
+      <!-- 我的订单 -->
+      <div class="user-tab-content active" id="tab-orders">
+        <div id="orderList"><div class="list-empty">暂无订单记录</div></div>
+      </div>
+      
+      <!-- 我的收藏 -->
+      <div class="user-tab-content" id="tab-favorites">
+        <div class="favorite-list" id="favoriteList"><div class="list-empty">暂无收藏记录</div></div>
+      </div>
+      
+      <!-- 收货地址 -->
+      <div class="user-tab-content" id="tab-addresses">
+        <button class="coupon-btn" onclick="showAddAddressModal()" >+ 添加新地址</button>
+        <div class="address-list" id="addressList"><div class="list-empty">暂无收货地址</div></div>
+      </div>
+      
+      <!-- 预约订座 -->
+      <div class="user-tab-content" id="tab-reservations">
+        <button class="coupon-btn" onclick="showReservationModal()" >+ 新建预约</button>
+        <div id="reservationList"><div class="list-empty">暂无预约记录</div></div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- 添加地址弹窗 -->
+  <div class="modal" id="addressModal">
+    <div class="modal-header">添加收货地址</div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>收货人</label>
+        <input type="text" id="addrName" placeholder="请输入收货人姓名"/>
+      </div>
+      <div class="form-group">
+        <label>联系电话</label>
+        <input type="tel" id="addrPhone" placeholder="请输入联系电话"/>
+      </div>
+      <div class="form-group">
+        <label>省份</label>
+        <input type="text" id="addrProvince" placeholder="如：北京市"/>
+      </div>
+      <div class="form-group">
+        <label>城市</label>
+        <input type="text" id="addrCity" placeholder="如：市辖区"/>
+      </div>
+      <div class="form-group">
+        <label>区县</label>
+        <input type="text" id="addrDistrict" placeholder="如：朝阳区"/>
+      </div>
+      <div class="form-group">
+        <label>详细地址</label>
+        <input type="text" id="addrDetail" placeholder="请输入详细地址"/>
+      </div>
+      <div class="form-group">
+        <label><input type="checkbox" id="addrDefault"/> 设为默认地址</label>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="modal-btn cancel" onclick="closeAddressModal()">取消</button>
+      <button class="modal-btn confirm" onclick="saveAddress()">保存</button>
+    </div>
+  </div>
+  
+  <!-- 预约订座弹窗 -->
+  <div class="modal" id="reservationModal">
+    <div class="modal-header">订座预约</div>
+    <div class="modal-body reservation-form">
+      <div class="form-group">
+        <label>姓名</label>
+        <input type="text" id="resName" placeholder="请输入您的姓名"/>
+      </div>
+      <div class="form-group">
+        <label>电话</label>
+        <input type="tel" id="resPhone" placeholder="请输入您的联系电话"/>
+      </div>
+      <div class="form-group">
+        <label>预约日期</label>
+        <input type="date" id="resDate"/>
+      </div>
+      <div class="form-group">
+        <label>预约时间</label>
+        <input type="time" id="resTime" value="12:00"/>
+      </div>
+      <div class="form-group">
+        <label>用餐人数</label>
+        <input type="number" id="resGuests" min="1" max="20" value="2"/>
+      </div>
+      <div class="form-group">
+        <label>备注</label>
+        <input type="text" id="resNote" placeholder="如有特殊要求请备注"/>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="modal-btn cancel" onclick="closeReservationModal()">取消</button>
+      <button class="modal-btn confirm" onclick="submitReservation()">提交预约</button>
+    </div>
+  </div>
+  
+  <!-- 评价弹窗 -->
+  <div class="modal" id="reviewModal">
+    <div class="modal-header">评价餐品</div>
+    <div class="modal-body">
+      <p id="reviewItemName" style="margin-bottom:15px;font-size:16px;color:#533336;"></p>
+      <div class="rating-stars" id="ratingStars">
+        <span class="rating-star" data-rating="1">★</span>
+        <span class="rating-star" data-rating="2">★</span>
+        <span class="rating-star" data-rating="3">★</span>
+        <span class="rating-star" data-rating="4">★</span>
+        <span class="rating-star" data-rating="5">★</span>
+      </div>
+      <textarea class="review-textarea" id="reviewComment" placeholder="请输入您的评价..."></textarea>
+    </div>
+    <div class="modal-footer">
+      <button class="modal-btn cancel" onclick="closeReviewModal()">取消</button>
+      <button class="modal-btn confirm" onclick="submitReview()">提交评价</button>
+    </div>
+  </div>
+  
+  <!-- 优惠券弹窗 -->
+  <div class="modal" id="couponModal" >
+    <div class="modal-header">使用优惠券</div>
+    <div class="modal-body">
+      <div class="coupon-input">
+        <input type="text" id="couponCode" placeholder="请输入优惠券码"/>
+        <button class="coupon-btn" onclick="applyCoupon()">使用</button>
+      </div>
+      <p style="font-size:12px;color:#999;">可用优惠券：STEAK10（满100减10）、VIP20（满200减20）、NEW50（满500减50）</p>
+    </div>
+    <div class="modal-footer">
+      <button class="modal-btn cancel" onclick="closeCouponModal()">关闭</button>
+    </div>
+  </div>
+  
+  <!-- 订单确认弹窗 -->
+  <div class="modal" id="orderModal">
+    <div class="modal-header">确认订单</div>
+    <div class="modal-body" id="orderModalBody">
+      <div id="couponSection" ><button class="coupon-btn" onclick="showCouponModal()" >使用优惠券</button></div>
+      <div id="appliedCoupon" style="display:none;" class="coupon-applied"><span class="coupon-info" id="appliedCouponInfo"></span><span class="coupon-remove" onclick="removeCoupon()">×</span></div>
+      <div class="order-info"><label>联系人：</label><input type="text" id="contactName" placeholder="请输入联系人姓名"/></div>
+      <div class="order-info"><label>联系电话：</label><input type="tel" id="contactPhone" placeholder="请输入联系电话"/></div>
+      <div class="order-info"><label>选择地址：</label><select id="selectAddress" ><option value="">手动输入地址</option></select></div>
+      <div class="order-info"><label>备注：</label><input type="text" id="orderNote" placeholder="如有特殊要求请备注"/></div>
+      <div class="order-summary" id="orderSummary"></div>
+      <div class="cart-total"><span class="total-label">订单总额：</span><span class="total-price" id="orderTotal">¥0</span></div>
+      <div id="discountRow" ><span style="color:#4caf50;">优惠：</span><span id="discountAmount" class="discount-amount">-¥0</span></div>
+    </div>
+    <div class="modal-footer">
+      <button class="modal-btn cancel" onclick="closeOrderModal()">取消</button>
+      <button class="modal-btn confirm" onclick="submitOrder()">确认下单</button>
+    </div>
+  </div>
+  
+  
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">貴</span>
+          <span class="brand-txt"><b>贵族食代</b><i>NOBLE ERA · STEAKHOUSE</i></span>
+        </a>
+        <p>干式熟成牛排专门店。2003 年创立，上海、北京、广州、深圳等城市 40 余家直营门店。</p>
+      </div>
+      <div class="ft-col">
+        <h5>浏览</h5>
+        <ul>
+          <li><a href="pinpai.html">品牌故事</a></li>
+          <li><a href="meishi.html">美食系列</a></li>
+          <li><a href="shop.html">店面展示</a></li>
+          <li><a href="news.html">新闻资讯</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h5>服务</h5>
+        <ul>
+          <li><a href="order.html">在线点餐</a></li>
+          <li><a href="order.html">订座预约</a></li>
+          <li><a href="about-us.html">加盟合作</a></li>
+          <li><a href="about-us.html">联系我们</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h5>联系我们</h5>
+        <ul>
+          <li>加盟热线 9510 5396</li>
+          <li>jiameng@nobleera.com</li>
+          <li>上海市浦东新区世纪大道 1 号</li>
+          <li>国金中心 2 座 28F</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <span>© 2026 贵族食代牛排有限公司 · NOBLE ERA STEAKHOUSE</span>
+      <span>沪 ICP 备 16047255 号-3</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+<script src="js/jquery-1.11.0.js" type="text/javascript"></script>
+  <script type="text/javascript">
+    // 购物车数据
+    var cart = [];
+    var currentUser = null;
+    
+    // 页面加载时检查登录状态
+    $(document).ready(function() {
+      checkLoginStatus();
+    });
+    
+    // 检查登录状态
+    function checkLoginStatus() {
+      $.get('/api/check-login', function(res) {
+        if (res.loggedIn) {
+          currentUser = res.user;
+          $('#userBar').html(`
+            <button class="user-btn user-center-btn" onclick="showUserCenter()">用户中心</button>
+            <span class="user-info">欢迎, ${currentUser.username}</span>
+            <button class="user-btn" onclick="logout()">退出登录</button>
+          `);
+        }
+      });
+    }
+    
+    // 显示登录弹窗
+    function showLoginModal() {
+      $('#loginModal').addClass('show');
+      $('#overlay').addClass('show');
+    }
+    
+    // 关闭登录弹窗
+    function closeLoginModal() {
+      $('#loginModal').removeClass('show');
+      $('#overlay').removeClass('show');
+      $('#loginError').hide();
+    }
+    
+    // 切换到注册
+    function switchToRegister() {
+      $('#loginModal').removeClass('show');
+      $('#registerModal').addClass('show');
+    }
+    
+    // 关闭注册弹窗
+    function closeRegisterModal() {
+      $('#registerModal').removeClass('show');
+      $('#overlay').removeClass('show');
+      $('#registerError').hide();
+      $('#registerSuccess').hide();
+    }
+    
+    // 切换到登录
+    function switchToLogin() {
+      $('#registerModal').removeClass('show');
+      $('#loginModal').addClass('show');
+    }
+    
+    // 登录
+    function login() {
+      var username = $('#loginUsername').val();
+      var password = $('#loginPassword').val();
+      
+      $.post('/api/login', { username, password }, function(res) {
+        if (res.success) {
+          currentUser = res.user;
+          $('#loginError').hide();
+          closeLoginModal();
+          checkLoginStatus();
+        } else {
+          $('#loginError').text(res.message).show();
+        }
+      });
+    }
+    
+    // 注册
+    function register() {
+      var username = $('#regUsername').val();
+      var email = $('#regEmail').val();
+      var password = $('#regPassword').val();
+      var confirmPassword = $('#regConfirmPassword').val();
+      
+      // 验证
+      if (!username || !email || !password) {
+        $('#registerError').text('请填写必填字段').show();
+        $('#registerSuccess').hide();
+        return;
+      }
+      
+      if (password !== confirmPassword) {
+        $('#registerError').text('两次输入的密码不一致').show();
+        $('#registerSuccess').hide();
+        return;
+      }
+      
+      $.post('/api/register', { username, email, password }, function(res) {
+        if (res.success) {
+          $('#registerSuccess').text('注册成功！请登录').show();
+          $('#registerError').hide();
+          setTimeout(function() {
+            switchToLogin();
+          }, 2000);
+        } else {
+          $('#registerError').text(res.message).show();
+          $('#registerSuccess').hide();
+        }
+      });
+    }
+    
+    // 登出
+    function logout() {
+      $.get('/api/logout', function(res) {
+        if (res.success) {
+          currentUser = null;
+          $('#userBar').html('<button class="user-btn" onclick="showLoginModal()">登录/注册</button>');
+        }
+      });
+    }
+    
+    // 导航切换
+    $(".nav-item").click(function(){
+      $(this).parent("li").siblings().children().removeClass("nav-active");
+      $(this).addClass("nav-active");
+    });
+    
+    // 添加到购物车
+    $(".add-cart").click(function(){
+      var item = $(this).closest(".menu-item");
+      var id = item.data("id");
+      var name = item.data("name");
+      var price = item.data("price");
+      
+      var existingItem = cart.find(function(c){ return c.id == id; });
+      if(existingItem) {
+        existingItem.quantity++;
+      } else {
+        cart.push({ id: id, name: name, price: price, quantity: 1 });
+      }
+      updateCart();
+    });
+    
+    // 更新购物车显示
+    function updateCart() {
+      var cartContent = $("#cartContent");
+      var cartCount = $("#cartCount");
+      var cartTotal = $("#cartTotal");
+      
+      if(cart.length === 0) {
+        cartContent.html('<div class="cart-empty">购物车为空</div>');
+        cartCount.text("0");
+        cartTotal.text("¥0");
+        return;
+      }
+      
+      var html = '';
+      var total = 0;
+      var count = 0;
+      
+      cart.forEach(function(item){
+        var subtotal = item.price * item.quantity;
+        total += subtotal;
+        count += item.quantity;
+        html += `
+          <div class="cart-item" data-id="${item.id}">
+            <div class="cart-item-info">
+              <div class="cart-item-name">${item.name}</div>
+              <div class="cart-item-price">¥${item.price}</div>
+            </div>
+            <div class="cart-item-quantity">
+              <button class="quantity-btn" onclick="changeQuantity(${item.id}, -1)">-</button>
+              <span class="quantity">${item.quantity}</span>
+              <button class="quantity-btn" onclick="changeQuantity(${item.id}, 1)">+</button>
+            </div>
+            <div class="cart-item-remove" onclick="removeItem(${item.id})">删除</div>
+          </div>
+        `;
+      });
+      
+      cartContent.html(html);
+      cartCount.text(count);
+      cartTotal.text("¥" + total);
+    }
+    
+    // 修改数量
+    function changeQuantity(id, delta) {
+      var item = cart.find(function(c){ return c.id == id; });
+      if(item) {
+        item.quantity += delta;
+        if(item.quantity <= 0) {
+          removeItem(id);
+        } else {
+          updateCart();
+        }
+      }
+    }
+    
+    // 删除商品
+    function removeItem(id) {
+      cart = cart.filter(function(c){ return c.id != id; });
+      updateCart();
+    }
+    
+    // 打开购物车
+    $("#cartToggle").click(function(){
+      $("#cartSidebar").addClass("show");
+      $("#overlay").addClass("show");
+    });
+    
+    // 关闭购物车
+    $("#cartClose").click(function(){
+      $("#cartSidebar").removeClass("show");
+      $("#overlay").removeClass("show");
+    });
+    
+    $("#overlay").click(function(){
+      $("#cartSidebar").removeClass("show");
+      $("#loginModal").removeClass("show");
+      $("#registerModal").removeClass("show");
+      $("#orderModal").removeClass("show");
+      $("#userCenterModal").removeClass("show");
+      $("#overlay").removeClass("show");
+      $("body").css("overflow", "auto");
+    });
+    
+    // 结算
+    $("#checkoutBtn").click(function(){
+      if(cart.length === 0) {
+        alert("购物车为空，请先选择商品");
+        return;
+      }
+      
+      $("#cartSidebar").removeClass("show");
+      $("#orderModal").addClass("show");
+      updateOrderSummary();
+    });
+    
+    // 更新订单摘要
+    function updateOrderSummary() {
+      var summary = $("#orderSummary");
+      var orderTotal = $("#orderTotal");
+      
+      var html = '<h3>订单明细</h3>';
+      var total = 0;
+      
+      cart.forEach(function(item){
+        var subtotal = item.price * item.quantity;
+        total += subtotal;
+        html += `<div class="summary-item"><span>${item.name} × ${item.quantity}</span><span>¥${subtotal}</span></div>`;
+      });
+      
+      summary.html(html);
+      orderTotal.text("¥" + total);
+    }
+    
+    // 关闭订单弹窗
+    function closeOrderModal() {
+      $("#orderModal").removeClass("show");
+    }
+    
+    // 提交订单
+    function submitOrder() {
+      var contactName = $("#contactName").val();
+      var contactPhone = $("#contactPhone").val();
+      var note = $("#orderNote").val();
+      
+      if(!contactName || !contactPhone) {
+        alert("请填写联系人姓名和联系电话");
+        return;
+      }
+      
+      if(!/^1[3-9]\d{9}$/.test(contactPhone)) {
+        alert("请输入正确的手机号码");
+        return;
+      }
+      
+      var total = 0;
+      cart.forEach(function(item){
+        total += item.price * item.quantity;
+      });
+      
+      // 发送订单请求
+      $.post('/api/order', {
+        items: cart,
+        total: total,
+        contactName: contactName,
+        contactPhone: contactPhone,
+        note: note,
+        addressId: $('#selectAddress').val()
+      }, function(res) {
+        if (res.success) {
+          var modalBody = $("#orderModalBody");
+          modalBody.html(`
+            <div class="success-msg-box">
+              <div class="success-icon">✓</div>
+              <div class="success-text">下单成功！</div>
+              <div class="success-text" style="font-size:14px;margin-top:10px;">订单号：${res.orderId}</div>
+              <div class="success-text" style="font-size:14px;">我们会尽快为您准备餐品</div>
+            </div>
+          `);
+          cart = [];
+          updateCart();
+          localStorage.removeItem('cart');
+          setTimeout(function(){
+            $("#orderModal").removeClass("show");
+            location.reload();
+          }, 3000);
+        } else {
+          alert(res.message);
+        }
+      });
+    }
+    
+    // 购物车本地存储
+    function saveCartToLocal() {
+      localStorage.setItem('cart', JSON.stringify(cart));
+    }
+    
+    function loadCartFromLocal() {
+      var saved = localStorage.getItem('cart');
+      if (saved) {
+        cart = JSON.parse(saved);
+        updateCart();
+      }
+    }
+    
+    // 更新购物车时保存到本地
+    var originalUpdateCart = updateCart;
+    updateCart = function() {
+      originalUpdateCart();
+      saveCartToLocal();
+    };
+    
+    // 页面加载时读取本地购物车
+    $(document).ready(function() {
+      loadCartFromLocal();
+    });
+    
+    // 显示用户中心
+    function showUserCenter() {
+      $('#userCenterModal').addClass('show');
+      $('#overlay').addClass('show');
+      $('body').css('overflow', 'hidden');
+      loadUserCenterData();
+    }
+    
+    // 关闭用户中心
+    function closeUserCenterModal() {
+      $('#userCenterModal').removeClass('show');
+      $('#overlay').removeClass('show');
+      $('body').css('overflow', 'auto');
+    }
+    
+    // 用户中心标签页切换
+    $('.user-tab').click(function() {
+      $('.user-tab').removeClass('active');
+      $(this).addClass('active');
+      $('.user-tab-content').removeClass('active');
+      $('#tab-' + $(this).data('tab')).addClass('active');
+    });
+    
+    // 加载用户中心数据
+    function loadUserCenterData() {
+      $.get('/api/check-login', function(res) {
+        if (!res.loggedIn) {
+          alert('请先登录');
+          closeUserCenterModal();
+          showLoginModal();
+          return;
+        }
+        loadOrders();
+        loadFavorites();
+        loadAddresses();
+        loadReservations();
+      });
+    }
+    
+    // 加载订单历史
+    function loadOrders() {
+      $.get('/api/orders', function(res) {
+        if (res.success && res.orders.length > 0) {
+          var html = '';
+          res.orders.forEach(function(order) {
+            var items = order.items.map(function(i) { return i.name + '×' + i.quantity; }).join(', ');
+            html += `
+              <div class="order-list-item">
+                <div class="order-list-header">
+                  <span>订单号：${order.id}</span>
+                  <span class="order-status ${order.status}">${order.status === 'pending' ? '处理中' : order.status === 'completed' ? '已完成' : '已取消'}</span>
+                </div>
+                <div class="order-list-items">${items}</div>
+                <div class="order-list-footer">
+                  <span>总计：¥${order.total}</span>
+                  <span>${new Date(order.createdAt).toLocaleString()}</span>
+                  ${order.status === 'pending' ? `<button class="coupon-btn" onclick="completeOrder(${order.id})" style="background:#4caf50;color:#fff;">确认完成</button>` : ''}
+                  ${order.status === 'completed' ? `<button class="coupon-btn" onclick="showReviewModal(${order.items[0].id}, '${order.items[0].name}', ${order.items[0].price}, '${order.items[0].image}')">去评价</button>` : ''}
+                </div>
+              </div>
+            `;
+          });
+          $('#orderList').html(html);
+        } else {
+          $('#orderList').html('<div style="text-align:center;color:#999;padding:30px;">暂无订单记录</div>');
+        }
+      });
+    }
+    
+    // 确认完成订单
+    function completeOrder(orderId) {
+      if (!confirm('确认已完成此订单？')) return;
+      $.post('/api/complete-order', { orderId: orderId }, function(res) {
+        if (res.success) {
+          alert('订单已完成！可以评价了。');
+          loadOrders();
+        } else {
+          alert(res.message);
+        }
+      });
+    }
+    
+    // 加载收藏
+    function loadFavorites() {
+      $.get('/api/favorites', function(res) {
+        if (res.success && res.favorites.length > 0) {
+          var html = '';
+          res.favorites.forEach(function(fav) {
+            html += `
+              <div class="favorite-item">
+                <img src="${fav.itemImage}" alt="${fav.itemName}"/>
+                <div class="favorite-item-info">
+                  <div class="favorite-item-name">${fav.itemName}</div>
+                  <div class="favorite-item-price">¥${fav.itemPrice}</div>
+                  <div class="favorite-item-actions">
+                    <button class="fav-btn add-cart" onclick="addFavoriteToCart(${fav.itemId}, '${fav.itemName}', ${fav.itemPrice}, '${fav.itemImage}')">加入购物车</button>
+                    <button class="fav-btn remove" onclick="removeFavorite(${fav.id})">取消收藏</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          });
+          $('#favoriteList').html('<div class="favorite-list">' + html + '</div>');
+        } else {
+          $('#favoriteList').html('<div style="text-align:center;color:#999;padding:30px;">暂无收藏记录</div>');
+        }
+      });
+    }
+    
+    // 添加收藏到购物车
+    function addFavoriteToCart(id, name, price, image) {
+      var item = cart.find(function(c){ return c.id == id; });
+      if (item) {
+        item.quantity++;
+      } else {
+        cart.push({ id: id, name: name, price: price, image: image, quantity: 1 });
+      }
+      updateCart();
+      alert('已添加到购物车');
+    }
+    
+    // 取消收藏
+    function removeFavorite(id) {
+      if (!confirm('确定取消收藏？')) return;
+      $.ajax({
+        url: '/api/favorites/' + id,
+        type: 'DELETE',
+        success: function(res) {
+          if (res.success) {
+            loadFavorites();
+          } else {
+            alert(res.message);
+          }
+        }
+      });
+    }
+    
+    // 收藏按钮点击
+    function toggleFavorite(itemId, itemName, itemPrice, itemImage) {
+      $.get('/api/check-login', function(res) {
+        if (!res.loggedIn) {
+          alert('请先登录');
+          showLoginModal();
+          return;
+        }
+        $.post('/api/favorites', { itemId: itemId, itemName: itemName, itemPrice: itemPrice, itemImage: itemImage }, function(res) {
+          alert(res.message);
+        });
+      });
+    }
+    
+    // 加载收货地址
+    function loadAddresses() {
+      $.get('/api/addresses', function(res) {
+        if (res.success && res.addresses.length > 0) {
+          var html = '';
+          res.addresses.forEach(function(addr) {
+            html += `
+              <div class="address-item ${addr.isDefault ? 'default' : ''}">
+                <div class="address-name">${addr.contactName} ${addr.contactPhone}</div>
+                <div class="address-detail">${addr.province}${addr.city}${addr.district}${addr.detail}</div>
+                <div class="address-actions">
+                  <button class="address-btn delete" onclick="deleteAddress(${addr.id})">删除</button>
+                </div>
+              </div>
+            `;
+          });
+          $('#addressList').html('<div class="address-list">' + html + '</div>');
+        } else {
+          $('#addressList').html('<div style="text-align:center;color:#999;padding:30px;">暂无收货地址</div>');
+        }
+      });
+    }
+    
+    // 显示添加地址弹窗
+    function showAddAddressModal() {
+      $('#addressModal').addClass('show');
+    }
+    
+    // 关闭地址弹窗
+    function closeAddressModal() {
+      $('#addressModal').removeClass('show');
+      $('#addrName, #addrPhone, #addrProvince, #addrCity, #addrDistrict, #addrDetail').val('');
+      $('#addrDefault').prop('checked', false);
+    }
+    
+    // 保存地址
+    function saveAddress() {
+      var data = {
+        contactName: $('#addrName').val(),
+        contactPhone: $('#addrPhone').val(),
+        province: $('#addrProvince').val(),
+        city: $('#addrCity').val(),
+        district: $('#addrDistrict').val(),
+        detail: $('#addrDetail').val(),
+        isDefault: $('#addrDefault').is(':checked')
+      };
+      
+      if (!data.contactName || !data.contactPhone || !data.province || !data.city || !data.detail) {
+        alert('请填写完整的地址信息');
+        return;
+      }
+      
+      $.post('/api/addresses', data, function(res) {
+        if (res.success) {
+          alert('地址添加成功');
+          closeAddressModal();
+          loadAddresses();
+        } else {
+          alert(res.message);
+        }
+      });
+    }
+    
+    // 删除地址
+    function deleteAddress(id) {
+      if (!confirm('确定删除该地址？')) return;
+      $.ajax({
+        url: '/api/addresses/' + id,
+        type: 'DELETE',
+        success: function(res) {
+          if (res.success) {
+            loadAddresses();
+          } else {
+            alert(res.message);
+          }
+        }
+      });
+    }
+    
+    // 加载预约
+    function loadReservations() {
+      $.get('/api/reservations', function(res) {
+        if (res.success && res.reservations.length > 0) {
+          var html = '';
+          res.reservations.forEach(function(res) {
+            html += `
+              <div class="reservation-list-item">
+                <div class="reservation-info">
+                  <p><strong>预约时间：</strong>${res.date} ${res.time}</p>
+                  <p><strong>用餐人数：</strong>${res.guestCount}人</p>
+                  <p><strong>联系人：</strong>${res.name} ${res.phone}</p>
+                  <p><strong>状态：</strong><span class="order-status ${res.status}">${res.status === 'pending' ? '待确认' : '已确认'}</span></p>
+                </div>
+              </div>
+            `;
+          });
+          $('#reservationList').html(html);
+        } else {
+          $('#reservationList').html('<div style="text-align:center;color:#999;padding:30px;">暂无预约记录</div>');
+        }
+      });
+    }
+    
+    // 显示预约弹窗
+    function showReservationModal() {
+      $('#reservationModal').addClass('show');
+      $('#resDate').attr('min', new Date().toISOString().split('T')[0]);
+    }
+    
+    // 关闭预约弹窗
+    function closeReservationModal() {
+      $('#reservationModal').removeClass('show');
+      $('#resName, #resPhone, #resNote').val('');
+      $('#resGuests').val('2');
+    }
+    
+    // 提交预约
+    function submitReservation() {
+      var data = {
+        name: $('#resName').val(),
+        phone: $('#resPhone').val(),
+        date: $('#resDate').val(),
+        time: $('#resTime').val(),
+        guestCount: $('#resGuests').val(),
+        note: $('#resNote').val()
+      };
+      
+      if (!data.name || !data.phone || !data.date || !data.time) {
+        alert('请填写完整的预约信息');
+        return;
+      }
+      
+      $.post('/api/reservations', data, function(res) {
+        if (res.success) {
+          alert('预约成功！');
+          closeReservationModal();
+          loadReservations();
+        } else {
+          alert(res.message);
+        }
+      });
+    }
+    
+    // 显示/隐藏密码
+    $('.toggle-password').click(function() {
+      var input = $(this).siblings('input');
+      if (input.attr('type') === 'password') {
+        input.attr('type', 'text');
+        $(this).text('🙈');
+      } else {
+        input.attr('type', 'password');
+        $(this).text('👁');
+      }
+    });
+    
+    // 优惠券功能
+    var appliedCoupon = null;
+    var couponDiscount = 0;
+    
+    function showCouponModal() {
+      $('#couponModal').addClass('show');
+    }
+    
+    function closeCouponModal() {
+      $('#couponModal').removeClass('show');
+    }
+    
+    function applyCoupon() {
+      var code = $('#couponCode').val().trim().toUpperCase();
+      var total = 0;
+      cart.forEach(function(item) {
+        total += item.price * item.quantity;
+      });
+      
+      var coupons = {
+        'STEAK10': { min: 100, discount: 10 },
+        'VIP20': { min: 200, discount: 20 },
+        'NEW50': { min: 500, discount: 50 }
+      };
+      
+      if (coupons[code]) {
+        var coupon = coupons[code];
+        if (total >= coupon.min) {
+          appliedCoupon = { code: code, discount: coupon.discount };
+          couponDiscount = coupon.discount;
+          $('#appliedCouponInfo').text(code + ' - 满' + coupon.min + '减' + coupon.discount);
+          $('#appliedCoupon').show();
+          $('#couponSection').hide();
+          closeCouponModal();
+          updateOrderTotalWithDiscount();
+          alert('优惠券使用成功！');
+        } else {
+          alert('订单金额未达到使用条件（满' + coupon.min + '元）');
+        }
+      } else {
+        alert('优惠券码无效');
+      }
+    }
+    
+    function removeCoupon() {
+      appliedCoupon = null;
+      couponDiscount = 0;
+      $('#appliedCoupon').hide();
+      $('#couponSection').show();
+      updateOrderTotalWithDiscount();
+    }
+    
+    function updateOrderTotalWithDiscount() {
+      var total = 0;
+      cart.forEach(function(item) {
+        total += item.price * item.quantity;
+      });
+      
+      var finalTotal = total - couponDiscount;
+      if (finalTotal < 0) finalTotal = 0;
+      
+      $('#orderTotal').text('¥' + finalTotal);
+      if (couponDiscount > 0) {
+        $('#discountRow').show();
+        $('#discountAmount').text('-¥' + couponDiscount);
+      } else {
+        $('#discountRow').hide();
+      }
+    }
+    
+    // 更新订单确认弹窗时加载地址
+    function updateOrderSummary() {
+      var summary = $("#orderSummary");
+      var orderTotal = $("#orderTotal");
+      
+      var html = '<h3>订单明细</h3>';
+      var total = 0;
+      
+      cart.forEach(function(item){
+        var subtotal = item.price * item.quantity;
+        total += subtotal;
+        html += `<div class="summary-item"><span>${item.name} × ${item.quantity}</span><span>¥${subtotal}</span></div>`;
+      });
+      
+      summary.html(html);
+      orderTotal.text('¥' + total);
+      
+      $.get('/api/addresses', function(res) {
+        if (res.success && res.addresses.length > 0) {
+          var options = '<option value="">手动输入地址</option>';
+          res.addresses.forEach(function(addr) {
+            var selected = addr.isDefault ? 'selected' : '';
+            options += `<option value="${addr.id}" ${selected}>${addr.province}${addr.city}${addr.district}${addr.detail}</option>`;
+          });
+          $('#selectAddress').html(options);
+        }
+      });
+    }
+    
+    // 评价功能
+    var currentReviewItem = null;
+    
+    function showReviewModal(itemId, itemName) {
+      currentReviewItem = { id: itemId, name: itemName };
+      $('#reviewItemName').text(itemName);
+      $('#reviewComment').val('');
+      $('.rating-star').removeClass('active');
+      $('#reviewModal').addClass('show');
+    }
+    
+    function closeReviewModal() {
+      $('#reviewModal').removeClass('show');
+      currentReviewItem = null;
+    }
+    
+    $('.rating-star').click(function() {
+      $('.rating-star').removeClass('active');
+      $(this).addClass('active');
+      $(this).prevAll().addClass('active');
+    });
+    
+    function submitReview() {
+      var rating = $('.rating-star.active').length;
+      var comment = $('#reviewComment').val();
+      
+      if (rating === 0) {
+        alert('请选择评分');
+        return;
+      }
+      
+      $.post('/api/reviews', {
+        itemId: currentReviewItem.id,
+        itemName: currentReviewItem.name,
+        rating: rating,
+        comment: comment
+      }, function(res) {
+        if (res.success) {
+          alert('评价成功！');
+          closeReviewModal();
+        } else {
+          alert(res.message);
+        }
+      });
+    }
+    
+    // 登录后更新用户栏
+    function updateUserBar() {
+      $('#userBar').html(`
+        <button class="user-btn user-center-btn" onclick="showUserCenter()">用户中心</button>
+        <button class="user-btn" onclick="logout()">退出登录</button>
+      `);
+    }
+    
+    // 修改登录成功后的处理
+    var originalLogin = login;
+    login = function() {
+      var username = $('#loginUsername').val();
+      var password = $('#loginPassword').val();
+      $.post('/api/login', { username, password }, function(res) {
+        if (res.success) {
+          currentUser = res.user;
+          closeLoginModal();
+          updateUserBar();
+          alert('登录成功！');
+        } else {
+          $('#loginError').text(res.message).show();
+        }
+      });
+    };
+  </script>
+<script>
+/* 顶栏购物车与浮动购物车同步 */
+(function () {
+  var src = document.getElementById('cartCount');
+  var dst = document.getElementById('cartCountTop');
+  var fab = document.getElementById('cartToggle');
+  var top = document.getElementById('cartToggleTop');
+  if (src && dst) {
+    var sync = function () { dst.textContent = src.textContent; };
+    sync();
+    new MutationObserver(sync).observe(src, { childList: true, characterData: true, subtree: true });
+  }
+  if (fab && top) top.addEventListener('click', function () { fab.click(); });
+
+  /* 下单成功后，把弹窗底部按钮替换为「完成」 */
+  var body = document.getElementById('orderModalBody');
+  var modal = document.getElementById('orderModal');
+  if (body && modal) {
+    new MutationObserver(function () {
+      if (body.querySelector('.success-msg-box')) {
+        var f = modal.querySelector('.modal-footer');
+        if (f) f.innerHTML = '<button class="modal-btn confirm" onclick="closeOrderModal()">完成</button>';
+      }
+    }).observe(body, { childList: true });
+  }
+})();
+</script>
+</body>
+</html>

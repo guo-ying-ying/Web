@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="贵族食代全国门店，支持按城市筛选，含地址、电话与容纳人数。">
+<title>店面展示 · 贵族食代</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<header class="site-head solid" id="siteHead">
+  <div class="hd-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">貴</span>
+      <span class="brand-txt"><b>贵族食代</b><i>NOBLE ERA · STEAKHOUSE</i></span>
+    </a>
+    <nav class="main-nav">
+      <a href="index.html">首页</a>
+      <a href="pinpai.html">品牌故事</a>
+      <a href="meishi.html">美食系列</a>
+      <a href="shop.html" class="on">店面展示</a>
+      <a href="news.html">新闻资讯</a>
+      <a href="about-us.html">关于我们</a>
+    </nav>
+    <div class="hd-actions">
+      <a class="btn-line" href="meishi.html">浏览菜单</a>
+      <a class="btn-gold" href="order.html">在线点餐</a>
+      <button class="nav-toggle" id="navToggle" aria-label="打开菜单"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer">
+  <p class="dw-note">NOBLE ERA</p>
+  <a href="index.html">首页</a>
+  <a href="pinpai.html">品牌故事</a>
+  <a href="meishi.html">美食系列</a>
+  <a href="shop.html">店面展示</a>
+  <a href="news.html">新闻资讯</a>
+  <a href="about-us.html">关于我们</a>
+  <a href="order.html">在线点餐</a>
+</div>
+
+
+<section class="page-hero">
+  <div class="ph-bg"><img src="img2/interior-1.jpg" alt=""></div>
+  <div class="wrap">
+    <p class="eyebrow">STORES</p>
+    <h1>店面展示</h1>
+    <p>四十余家直营门店，每一家的熟成柜都朝向厨房。选择城市，找到离你最近的那张桌子。</p>
+    <p class="crumb"><a href="index.html">首页</a><span>/</span>店面展示</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="filter-bar" style="margin-top:0;">
+      <div class="chips">
+        <button class="chip on" data-city="all">全部门店</button>
+        <button class="chip" data-city="beijing">北京</button>
+        <button class="chip" data-city="shanghai">上海</button>
+        <button class="chip" data-city="xiamen">厦门</button>
+        <button class="chip" data-city="guangzhou">广州</button>
+        <button class="chip" data-city="shenzhen">深圳</button>
+        <button class="chip" data-city="other">其他</button>
+      </div>
+      <span style="font-size:12px;letter-spacing:.16em;color:var(--muted)">共 8 家门店 · 全部直营</span>
+    </div>
+
+    <div class="store-cards">
+      <a class="store-card rv d0" href="shop-con.html" data-store-city="beijing">
+        <div class="store-card__media"><img src="img2/interior-1.jpg" alt="北京 · 朝阳店"></div>
+        <div class="store-card__body">
+          <p class="store__city">BEIJING</p>
+          <h3 class="store-card__name">北京 · 朝阳店</h3>
+          <p class="store-card__addr">朝阳区建国路 87 号 SKP 五层 L501</p>
+          <div class="store-card__meta"><span>010-6530 8866</span><em>旗舰店 · 可容纳 120 人</em></div>
+        </div>
+      </a>
+      <a class="store-card rv d1" href="shop-con.html" data-store-city="beijing">
+        <div class="store-card__media"><img src="img2/interior-2.jpg" alt="北京 · 海淀店"></div>
+        <div class="store-card__body">
+          <p class="store__city">BEIJING</p>
+          <h3 class="store-card__name">北京 · 海淀店</h3>
+          <p class="store-card__addr">海淀区中关村大街 19 号新中关 B1</p>
+          <div class="store-card__meta"><span>010-8258 2211</span><em>商场店 · 可容纳 80 人</em></div>
+        </div>
+      </a>
+      <a class="store-card rv d2" href="shop-con.html" data-store-city="shanghai">
+        <div class="store-card__media"><img src="img2/interior-1.jpg" alt="上海 · 静安店"></div>
+        <div class="store-card__body">
+          <p class="store__city">SHANGHAI</p>
+          <h3 class="store-card__name">上海 · 静安店</h3>
+          <p class="store-card__addr">静安区南京西路 1266 号恒隆广场三层</p>
+          <div class="store-card__meta"><span>021-6288 5599</span><em>首店 · 可容纳 60 人</em></div>
+        </div>
+      </a>
+      <a class="store-card rv d3" href="shop-con.html" data-store-city="shanghai">
+        <div class="store-card__media"><img src="img2/interior-2.jpg" alt="上海 · 陆家嘴店"></div>
+        <div class="store-card__body">
+          <p class="store__city">SHANGHAI</p>
+          <h3 class="store-card__name">上海 · 陆家嘴店</h3>
+          <p class="store-card__addr">浦东新区世纪大道 8 号国金中心 L3</p>
+          <div class="store-card__meta"><span>021-5015 3388</span><em>景观店 · 可容纳 90 人</em></div>
+        </div>
+      </a>
+      <a class="store-card rv d0" href="shop-con.html" data-store-city="xiamen">
+        <div class="store-card__media"><img src="img2/interior-1.jpg" alt="厦门 · 思明店"></div>
+        <div class="store-card__body">
+          <p class="store__city">XIAMEN</p>
+          <h3 class="store-card__name">厦门 · 思明店</h3>
+          <p class="store-card__addr">思明区湖滨东路 95 号万象城四层</p>
+          <div class="store-card__meta"><span>0592-2688 771</span><em>海景店 · 可容纳 70 人</em></div>
+        </div>
+      </a>
+      <a class="store-card rv d1" href="shop-con.html" data-store-city="guangzhou">
+        <div class="store-card__media"><img src="img2/interior-2.jpg" alt="广州 · 天河店"></div>
+        <div class="store-card__body">
+          <p class="store__city">GUANGZHOU</p>
+          <h3 class="store-card__name">广州 · 天河店</h3>
+          <p class="store-card__addr">天河区珠江新城冼村路 5 号凯华国际中心</p>
+          <div class="store-card__meta"><span>020-3888 1177</span><em>旗舰店 · 可容纳 110 人</em></div>
+        </div>
+      </a>
+      <a class="store-card rv d2" href="shop-con.html" data-store-city="shenzhen">
+        <div class="store-card__media"><img src="img2/interior-1.jpg" alt="深圳 · 福田店"></div>
+        <div class="store-card__body">
+          <p class="store__city">SHENZHEN</p>
+          <h3 class="store-card__name">深圳 · 福田店</h3>
+          <p class="store-card__addr">福田区福华三路 168 号平安金融中心四层</p>
+          <div class="store-card__meta"><span>0755-8256 3399</span><em>旗舰店 · 可容纳 100 人</em></div>
+        </div>
+      </a>
+      <a class="store-card rv d3" href="shop-con.html" data-store-city="other">
+        <div class="store-card__media"><img src="img2/interior-2.jpg" alt="杭州 · 上城店"></div>
+        <div class="store-card__body">
+          <p class="store__city">OTHER</p>
+          <h3 class="store-card__name">杭州 · 上城店</h3>
+          <p class="store-card__addr">上城区庆春路 298 号远洋大厦二层</p>
+          <div class="store-card__meta"><span>0571-8765 5555</span><em>筹备中 · 2027 开业</em></div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">貴</span>
+          <span class="brand-txt"><b>贵族食代</b><i>NOBLE ERA · STEAKHOUSE</i></span>
+        </a>
+        <p>干式熟成牛排专门店。2003 年创立，上海、北京、广州、深圳等城市 40 余家直营门店。</p>
+      </div>
+      <div class="ft-col">
+        <h5>浏览</h5>
+        <ul>
+          <li><a href="pinpai.html">品牌故事</a></li>
+          <li><a href="meishi.html">美食系列</a></li>
+          <li><a href="shop.html">店面展示</a></li>
+          <li><a href="news.html">新闻资讯</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h5>服务</h5>
+        <ul>
+          <li><a href="order.html">在线点餐</a></li>
+          <li><a href="order.html">订座预约</a></li>
+          <li><a href="about-us.html">加盟合作</a></li>
+          <li><a href="about-us.html">联系我们</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h5>联系我们</h5>
+        <ul>
+          <li>加盟热线 9510 5396</li>
+          <li>jiameng@nobleera.com</li>
+          <li>上海市浦东新区世纪大道 1 号</li>
+          <li>国金中心 2 座 28F</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <span>© 2026 贵族食代牛排有限公司 · NOBLE ERA STEAKHOUSE</span>
+      <span>沪 ICP 备 16047255 号-3</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>

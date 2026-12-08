@@ -1,0 +1,15 @@
+{
+  "name": "restaurant-server",
+  "version": "1.0.0",
+  "description": "牛排餐厅点餐系统后端",
+  "main": "server.js",
+  "dependencies": {
+    "bcrypt": "^5.1.0",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "express-session": "^1.17.3"
+  },
+  "scripts": {
+    "start": "node server.js"
+  }
+}

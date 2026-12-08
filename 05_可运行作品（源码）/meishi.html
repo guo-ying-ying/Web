@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="九道菜，四种火候。经典牛排、意面、披萨、海鲜与甜品，支持分类筛选与搜索。">
+<title>美食系列 · 贵族食代</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<header class="site-head solid" id="siteHead">
+  <div class="hd-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">貴</span>
+      <span class="brand-txt"><b>贵族食代</b><i>NOBLE ERA · STEAKHOUSE</i></span>
+    </a>
+    <nav class="main-nav">
+      <a href="index.html">首页</a>
+      <a href="pinpai.html">品牌故事</a>
+      <a href="meishi.html" class="on">美食系列</a>
+      <a href="shop.html">店面展示</a>
+      <a href="news.html">新闻资讯</a>
+      <a href="about-us.html">关于我们</a>
+    </nav>
+    <div class="hd-actions">
+      <a class="btn-line" href="meishi.html">浏览菜单</a>
+      <a class="btn-gold" href="order.html">在线点餐</a>
+      <button class="nav-toggle" id="navToggle" aria-label="打开菜单"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer">
+  <p class="dw-note">NOBLE ERA</p>
+  <a href="index.html">首页</a>
+  <a href="pinpai.html">品牌故事</a>
+  <a href="meishi.html">美食系列</a>
+  <a href="shop.html">店面展示</a>
+  <a href="news.html">新闻资讯</a>
+  <a href="about-us.html">关于我们</a>
+  <a href="order.html">在线点餐</a>
+</div>
+
+
+<section class="page-hero">
+  <div class="ph-bg"><img src="img2/interior-1.jpg" alt=""></div>
+  <div class="wrap">
+    <p class="eyebrow">MENU</p>
+    <h1>美食系列</h1>
+    <p>九道菜，覆盖从三分熟到全熟的四种火候。菜单每季微调，牛排部位全年不变。</p>
+    <p class="crumb"><a href="index.html">首页</a><span>/</span>美食系列</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="rv" style="display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex-wrap:wrap;">
+      <div>
+        <p class="eyebrow">ALL DISHES · 全部菜品</p>
+        <h2 class="sec-title">从<em>炭火</em>到<em>餐盘</em></h2>
+      </div>
+      <a class="btn-gold" href="order.html">直接点餐</a>
+    </div>
+
+    <div class="filter-bar">
+      <div class="chips">
+        <button class="chip on" data-filter="all">全部菜品</button>
+        <button class="chip" data-filter="steak">经典牛排</button>
+        <button class="chip" data-filter="pasta">意面 / 烩饭</button>
+        <button class="chip" data-filter="pizza">风味披萨</button>
+        <button class="chip" data-filter="seafood">海鲜</button>
+        <button class="chip" data-filter="dessert">甜品小食</button>
+      </div>
+      <label class="search-box">
+        <svg viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.4"/><path d="M11 11l4 4" stroke="currentColor" stroke-width="1.4"/></svg>
+        <input type="search" id="dishSearch" placeholder="搜索菜品，如「菲力」">
+      </label>
+    </div>
+
+    <div class="dish-grid">
+      <a class="dish rv" href="meishi-con.html#sirloin-steak" data-cat="steak" data-kw="西冷 牛排 sirloin 外脊">
+        <div class="dish__media">
+          <img src="img2/dish-sirloin.jpg" alt="西冷牛排">
+          <span class="dish__no">NO.01</span>
+        </div>
+        <div class="dish__body">
+          <div class="dish__top">
+            <h3 class="dish__name">西冷牛排</h3>
+            <span class="dish__price">¥79<i>/ 250g</i></span>
+          </div>
+          <p class="dish__desc">选自牛外脊，边缘一层油筋在炭火上焦化，切开是均匀的玫瑰色。三分熟最佳。</p>
+          <div class="dish__foot"><span>七分熟 · 推荐</span><em>碳烤 6 分钟</em></div>
+        </div>
+      </a>
+      <a class="dish rv" href="meishi-con.html#filet-steak" data-cat="steak" data-kw="菲力 黑椒 牛排 filet 里脊">
+        <div class="dish__media">
+          <img src="img2/dish-filet.jpg" alt="菲力黑椒牛排">
+          <span class="dish__no">NO.02</span>
+        </div>
+        <div class="dish__body">
+          <div class="dish__top">
+            <h3 class="dish__name">菲力黑椒牛排</h3>
+            <span class="dish__price">¥69<i>/ 180g</i></span>
+          </div>
+          <p class="dish__desc">整头牛最嫩的部位，脂肪极少。现磨黑胡椒与黄油收汁，是最经典的那一口。</p>
+          <div class="dish__foot"><span>五分熟 · 推荐</span><em>碳烤 5 分钟</em></div>
+        </div>
+      </a>
+      <a class="dish rv" href="meishi-con.html#black-pepper-steak" data-cat="steak" data-kw="黑椒 铁板 牛排 全熟">
+        <div class="dish__media">
+          <img src="img2/dish-blackpepper.jpg" alt="黑椒铁板牛排">
+          <span class="dish__no">NO.03</span>
+        </div>
+        <div class="dish__body">
+          <div class="dish__top">
+            <h3 class="dish__name">黑椒铁板牛排</h3>
+            <span class="dish__price">¥65<i>/ 200g</i></span>
+          </div>
+          <p class="dish__desc">280℃ 铸铁盘上桌，黄油与黑椒在盘底继续沸腾，从第一口到最后一口都是热的。</p>
+          <div class="dish__foot"><span>全熟 · 适合中国口味</span><em>铁板 280℃</em></div>
+        </div>
+      </a>
+      <a class="dish rv" href="meishi-con.html" data-cat="pasta" data-kw="肋排 意面 香煎 pasta">
+        <div class="dish__media">
+          <img src="img2/dish-pasta-pork.jpg" alt="香煎肋排意面">
+          <span class="dish__no">NO.04</span>
+        </div>
+        <div class="dish__body">
+          <div class="dish__top">
+            <h3 class="dish__name">香煎肋排意面</h3>
+            <span class="dish__price">¥45<i>/ 份</i></span>
+          </div>
+          <p class="dish__desc">肋排先煎后焖，肉汁留着拌面。意面煮到九分半，留一点芯，挂得住酱。</p>
+          <div class="dish__foot"><span>主厨推荐</span><em>现煮 12 分钟</em></div>
+        </div>
+      </a>
+      <a class="dish rv" href="meishi-con.html" data-cat="pasta" data-kw="番茄 意面 素食 pasta tomato">
+        <div class="dish__media">
+          <img src="img2/dish-pasta-tomato.jpg" alt="番茄烩意面">
+          <span class="dish__no">NO.05</span>
+        </div>
+        <div class="dish__body">
+          <div class="dish__top">
+            <h3 class="dish__name">番茄烩意面</h3>
+            <span class="dish__price">¥39<i>/ 份</i></span>
+          </div>
+          <p class="dish__desc">番茄小火烩两小时至浓稠，只加罗勒与海盐，酸甜是番茄自己的，不加糖。</p>
+          <div class="dish__foot"><span>素食可选</span><em>烩制 2 小时</em></div>
+        </div>
+      </a>
+      <a class="dish rv" href="meishi-con.html" data-cat="pizza" data-kw="培根 比萨 披萨 pizza">
+        <div class="dish__media">
+          <img src="img2/dish-pizza.jpg" alt="鲜香培根比萨">
+          <span class="dish__no">NO.06</span>
+        </div>
+        <div class="dish__body">
+          <div class="dish__top">
+            <h3 class="dish__name">鲜香培根比萨</h3>
+            <span class="dish__price">¥59<i>/ 9 寸</i></span>
+          </div>
+          <p class="dish__desc">面团低温发酵 48 小时，窑炉 400℃ 烤 90 秒。边缘起泡，中间能拉丝。</p>
+          <div class="dish__foot"><span>两人份</span><em>窑烤 90 秒</em></div>
+        </div>
+      </a>
+      <a class="dish rv" href="meishi-con.html" data-cat="seafood" data-kw="海鲜 大虾 芝士 虾">
+        <div class="dish__media">
+          <img src="img2/dish-prawn.jpg" alt="海鲜芝士大虾">
+          <span class="dish__no">NO.07</span>
+        </div>
+        <div class="dish__body">
+          <div class="dish__top">
+            <h3 class="dish__name">海鲜芝士大虾</h3>
+            <span class="dish__price">¥49<i>/ 4 只</i></span>
+          </div>
+          <p class="dish__desc">厄瓜多尔白虾开背，铺马苏里拉与蒜香黄油，230℃ 烤至芝士起泡。</p>
+          <div class="dish__foot"><span>含贝类 · 过敏注意</span><em>焗烤 8 分钟</em></div>
+        </div>
+      </a>
+      <a class="dish rv" href="meishi-con.html" data-cat="dessert" data-kw="草莓 布丁 甜品 dessert">
+        <div class="dish__media">
+          <img src="img2/dish-pudding.jpg" alt="草莓布丁杯">
+          <span class="dish__no">NO.08</span>
+        </div>
+        <div class="dish__body">
+          <div class="dish__top">
+            <h3 class="dish__name">草莓布丁杯</h3>
+            <span class="dish__price">¥12<i>/ 杯</i></span>
+          </div>
+          <p class="dish__desc">香草布丁与草莓果泥分层，冷藏四小时成型。甜度控制在 12%。</p>
+          <div class="dish__foot"><span>冷藏甜品</span><em>当日现做</em></div>
+        </div>
+      </a>
+      <a class="dish rv" href="meishi-con.html" data-cat="dessert" data-kw="芝士 蛋糕 卷 甜品 cheese">
+        <div class="dish__media">
+          <img src="img2/dish-cakeroll.jpg" alt="芝士蛋糕卷">
+          <span class="dish__no">NO.09</span>
+        </div>
+        <div class="dish__body">
+          <div class="dish__top">
+            <h3 class="dish__name">芝士蛋糕卷</h3>
+            <span class="dish__price">¥18<i>/ 份</i></span>
+          </div>
+          <p class="dish__desc">奶油奶酪打至顺滑，卷进戚风蛋糕胚。冷藏后切，断面才整齐。</p>
+          <div class="dish__foot"><span>冷藏甜品</span><em>每日限量 20 份</em></div>
+        </div>
+      </a>
+    </div>
+    <p class="empty-tip" id="emptyTip" style="display:none;">没有找到相关菜品，换个关键词试试。</p>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="cb-bg"><img src="img2/interior-2.jpg" alt=""></div>
+  <div class="wrap">
+    <h2>看好哪一道？<em style="font-style:normal;color:var(--gold-soft)">现在就点</em></h2>
+    <p>在线点餐支持会员登录、购物车、优惠券与订单查询，下单后 40 分钟内送达。</p>
+    <div class="btns"><a class="btn-gold lg" href="order.html">开始点餐</a></div>
+  </div>
+</section>
+
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">貴</span>
+          <span class="brand-txt"><b>贵族食代</b><i>NOBLE ERA · STEAKHOUSE</i></span>
+        </a>
+        <p>干式熟成牛排专门店。2003 年创立，上海、北京、广州、深圳等城市 40 余家直营门店。</p>
+      </div>
+      <div class="ft-col">
+        <h5>浏览</h5>
+        <ul>
+          <li><a href="pinpai.html">品牌故事</a></li>
+          <li><a href="meishi.html">美食系列</a></li>
+          <li><a href="shop.html">店面展示</a></li>
+          <li><a href="news.html">新闻资讯</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h5>服务</h5>
+        <ul>
+          <li><a href="order.html">在线点餐</a></li>
+          <li><a href="order.html">订座预约</a></li>
+          <li><a href="about-us.html">加盟合作</a></li>
+          <li><a href="about-us.html">联系我们</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h5>联系我们</h5>
+        <ul>
+          <li>加盟热线 9510 5396</li>
+          <li>jiameng@nobleera.com</li>
+          <li>上海市浦东新区世纪大道 1 号</li>
+          <li>国金中心 2 座 28F</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <span>© 2026 贵族食代牛排有限公司 · NOBLE ERA STEAKHOUSE</span>
+      <span>沪 ICP 备 16047255 号-3</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
